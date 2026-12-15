@@ -1,0 +1,7 @@
+{
+  "name": "@addon/brasibim",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "The brasiBIM addon: the commands of a project of the server of Brasidata run on the server, and its files are brought when they are read."
+}
