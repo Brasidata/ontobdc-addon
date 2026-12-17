@@ -1,0 +1,4 @@
+# This file only holds the version of brasibim-addon, closed on master by the deploy before the release.
+# It is not an addon and not a system: its scope is neither 'addon' nor 'ddock', so no installer reads it as one.
+scope: version
+version: 0.1.2
