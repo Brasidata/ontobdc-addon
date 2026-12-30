@@ -98,7 +98,13 @@ class BrasibimOrigin implements ContainerOrigin {
   private async bring(path: string): Promise<void> {
     const hidden = path.split('/').some((segment) => segment.startsWith('.'));
     const hash = hidden ? undefined : await this.hashOf(path);
-    if (hash === null) return;
+    if (hash === null) {
+      // The RO-Crate does not know the file yet: a command that ran at the server, such as `infobim ics --create`, writes the
+      // file without refreshing the crate. The server still answers the file itself when it has it, so it is brought from there;
+      // it is not kept as checked, because there is no hash to tell later that the server changed it.
+      await this.download(path, '');
+      return;
+    }
 
     const remembered = (await this.read())[path];
     if (hash !== undefined && remembered && remembered.sha256 === hash && (await this.unchanged(path, remembered))) {
